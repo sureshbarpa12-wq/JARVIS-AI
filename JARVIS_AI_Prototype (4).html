@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08090d">
+<title>JARVIS AI</title>
+<style>
+:root{--red:#ff2638;--red2:#9d0717;--bg:#07080c;--panel:#11131a;--muted:#a9adb8}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% 28%,#310b13 0,#10090e 35%,var(--bg) 75%);color:#fff;font-family:Arial,sans-serif;min-height:100vh}
+main{max-width:760px;margin:auto;padding:18px 14px 28px}
+header{display:flex;justify-content:space-between;align-items:center;border:1px solid #69202b;background:#100d12;border-radius:16px;padding:14px 16px;box-shadow:0 0 22px #ff263822}
+h1{font-size:25px;letter-spacing:3px;margin:0}
+h1 span{color:var(--red)}
+.status{font-size:12px;color:#7dff9b}.dot{display:inline-block;width:8px;height:8px;background:#35e875;border-radius:50%;margin-right:6px;box-shadow:0 0 9px #35e875}
+.sub{text-align:center;color:#ff9ba4;font-size:12px;letter-spacing:2px;margin:9px 0 18px}
+.core{width:190px;height:190px;margin:18px auto;border:2px solid var(--red);border-radius:50%;display:grid;place-items:center;position:relative;box-shadow:0 0 20px #ff263855,inset 0 0 25px #ff263822}
+.core:before,.core:after{content:"";position:absolute;border:1px solid #ff5261;border-radius:50%;inset:12px}
+.core:after{inset:-9px;border-style:dashed;opacity:.6}
+.emblem{width:88px;height:88px;border:3px solid #ff5261;transform:rotate(45deg);display:grid;place-items:center;box-shadow:0 0 20px #ff2638}
+.emblem b{transform:rotate(-45deg);font-size:30px;color:#fff}
+.greeting{text-align:center;font-size:22px;font-weight:bold}
+.hint{text-align:center;color:var(--muted);font-size:13px;margin:7px 0 18px}
+.wave{height:38px;display:flex;align-items:center;justify-content:center;gap:4px;margin:10px auto 20px}
+.wave i{width:3px;background:var(--red);border-radius:5px;height:9px;box-shadow:0 0 8px #ff2638}
+.wave i:nth-child(3n){height:23px}.wave i:nth-child(4n){height:15px}.wave i:nth-child(5n){height:31px}
+.panel{background:#101219;border:1px solid #5c2029;border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 8px 24px #0007}
+label{display:block;font-size:13px;color:#ff9ba4;margin-bottom:8px}
+.inputrow{display:flex;gap:8px}
+input{min-width:0;flex:1;background:#07090e;border:1px solid #4d2930;border-radius:10px;color:white;padding:13px;font-size:15px;outline:none}
+button{border:1px solid #ff4555;background:linear-gradient(180deg,#3b1119,#180b10);color:white;border-radius:10px;padding:12px 14px;font-weight:bold}
+button:active{transform:scale(.98)}
+.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.actions button{min-height:48px}
+.mic{display:block;margin:15px auto 0;width:76px;height:76px;border-radius:50%;font-size:28px;background:radial-gradient(circle,#7b101d,#1a080d);box-shadow:0 0 22px #ff263866}
+#reply{min-height:48px;line-height:1.5;color:#f1f1f4;font-size:14px}
+.small{color:var(--muted);font-size:11px;line-height:1.5;text-align:center;margin-top:15px}
+@media(min-width:600px){.actions{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>JARVIS <span>AI</span></h1><div class="status"><i class="dot"></i>READY</div></header>
+<div class="sub">YOUR PERSONAL ASSISTANT</div>
+<div class="core"><div class="emblem"><b>J</b></div></div>
+<div class="greeting">Hello!</div>
+<div class="hint">Your assistant is ready. Try an offline command.</div>
+<div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<section class="panel">
+<label for="command">TYPE A COMMAND</label>
+<div class="inputrow"><input id="command" placeholder="Try: time, date, hello, help" autocomplete="off"><button id="send">SEND</button></div>
+<button class="mic" id="mic" aria-label="Voice input">🎙</button>
+<div class="small">Voice input availability depends on your browser and device.</div>
+</section>
+<section class="panel"><label>QUICK COMMANDS</label><div class="actions">
+<button data-cmd="hello">👋 Hello</button><button data-cmd="time">🕒 Time</button><button data-cmd="date">📅 Date</button><button data-cmd="help">❔ Help</button>
+</div></section>
+<section class="panel"><label>JARVIS RESPONSE</label><div id="reply" aria-live="polite">System ready. Type “help” to see what I can do offline.</div></section>
+<div class="small">Prototype 1 • Offline basics only • Online AI connection will be added in a later step.</div>
+</main>
+<script>
+const input=document.getElementById('command'), reply=document.getElementById('reply');
+function speak(text){reply.textContent=text;if('speechSynthesis' in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='hi-IN';speechSynthesis.speak(u)}}
+function run(raw){const c=raw.toLowerCase().trim();let ans;
+if(!c)return;
+if(c.includes('time')||c.includes('समय')||c.includes('टाइम')) ans='अभी समय है '+new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+else if(c.includes('date')||c.includes('तारीख')||c.includes('दिनांक')) ans='आज की तारीख है '+new Date().toLocaleDateString('hi-IN',{day:'numeric',month:'long',year:'numeric'});
+else if(c.includes('hello')||c.includes('नमस्ते')||c.includes('हेलो')) ans='नमस्ते! मैं JARVIS हूँ। बताइए, मैं आपकी क्या मदद करूँ?';
+else if(c.includes('help')||c.includes('मदद')) ans='अभी मैं offline mode में hello, time और date बता सकता हूँ। Online AI और ज़्यादा voice commands अगले चरण में जोड़ेंगे।';
+else ans='यह command अभी मेरे offline version में उपलब्ध नहीं है। “help” लिखकर उपलब्ध commands देखें।';
+speak(ans);input.value=''}
+document.getElementById('send').onclick=()=>run(input.value);
+input.addEventListener('keydown',e=>{if(e.key==='Enter')run(input.value)});
+document.querySelectorAll('[data-cmd]').forEach(b=>b.onclick=()=>run(b.dataset.cmd));
+document.getElementById('mic').onclick=()=>{
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){speak('इस browser में voice input उपलब्ध नहीं है। फिलहाल command टाइप करें।');return}
+const r=new SR();r.lang='hi-IN';r.interimResults=false;r.onresult=e=>run(e.results[0][0].transcript);r.onerror=()=>speak('आवाज़ पहचानने में समस्या हुई। command टाइप करके देखें।');r.start();
+};
+</script>
+</body></html>
