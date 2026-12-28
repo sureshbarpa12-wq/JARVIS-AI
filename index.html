@@ -45,7 +45,13 @@ button{border:1px solid var(--red);background:#180b10;color:white;border-radius:
 <div class="greeting">Hello, Ishwar ji!</div>
 <p class="hint">Your personal assistant is ready.</p>
 <div class="wave">▂▅▇▃▆▂▇▅▃</div>
-
+<section class="panel">
+<label>SELECT JARVIS MODE</label>
+<div class="actions">
+<button id="normalMode">🔵 NORMAL MODE</button>
+<button id="angryMode">🔴 ANGRY MODE</button>
+</div>
+</section>
 <section class="panel">
 <label>TYPE A COMMAND</label>
 <div class="inputrow">
@@ -76,7 +82,19 @@ button{border:1px solid var(--red);background:#180b10;color:white;border-radius:
 <script>
 const input=document.getElementById('command');
 const reply=document.getElementById('reply');
+let jarvisMode = "normal";
 
+document.getElementById('normalMode').onclick = () => {
+  jarvisMode = "normal";
+  document.body.classList.remove('angry');
+  reply.textContent = "Normal Mode चालू है, Ishwar ji!";
+};
+
+document.getElementById('angryMode').onclick = () => {
+  jarvisMode = "angry";
+  document.body.classList.add('angry');
+  reply.textContent = "ANGRY MODE ACTIVATED! Ishwar ji!";
+};
 function speak(text){
  if(!('speechSynthesis' in window))return;
  speechSynthesis.cancel();
